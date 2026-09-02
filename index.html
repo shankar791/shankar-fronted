@@ -5,15 +5,149 @@
     <meta charset='utf-8'>
     <link rel="stylesheet" type="text/css" href="styles.css">
     <link rel="manifest" href="manifest.json">
-    <style></style>
-    <title>EDOLUS</title>
+    <title>EDOLUS — 3D Satellite & Orbital Simulation</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <script src="gsap.min.js"></script>
     <script src="playcanvas-stable.min.js"></script>
     <script src="__settings__.js"></script>
+    <style>
+        .satquery-nav-badge {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 999999;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 16px;
+            background: rgba(10, 15, 25, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 0.1em;
+            pointer-events: auto;
+        }
+        .satquery-pulse {
+            width: 8px;
+            height: 8px;
+            background: #38bdf8;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #38bdf8;
+            animation: satpulse 1.8s infinite ease-in-out;
+        }
+        @keyframes satpulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.8); }
+        }
+
+        .satquery-floating-bar {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            pointer-events: auto;
+        }
+        .satquery-launch-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, rgba(14, 23, 42, 0.95), rgba(30, 58, 138, 0.85));
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1.5px solid #38bdf8;
+            color: #ffffff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 14px 34px;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 0 35px rgba(56, 189, 248, 0.5), inset 0 0 18px rgba(56, 189, 248, 0.2);
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            text-decoration: none;
+            outline: none;
+        }
+        .satquery-launch-btn:hover {
+            border-color: #00f0ff;
+            background: linear-gradient(135deg, rgba(20, 35, 65, 0.98), rgba(45, 85, 200, 0.9));
+            box-shadow: 0 0 50px rgba(0, 240, 255, 0.7), inset 0 0 25px rgba(0, 240, 255, 0.35);
+            transform: translateY(-2px) scale(1.03);
+            color: #ffffff;
+        }
+        .satquery-launch-btn:active {
+            transform: translateY(1px) scale(0.98);
+        }
+        .satquery-secondary-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .satquery-sub-link {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.7);
+            background: rgba(10, 15, 25, 0.65);
+            backdrop-filter: blur(10px);
+            padding: 4px 10px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 4px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        .satquery-sub-link:hover {
+            color: #38bdf8;
+            border-color: rgba(56, 189, 248, 0.5);
+            background: rgba(15, 25, 45, 0.85);
+        }
+    </style>
 </head>
 <body>
     <script src="__modules__.js"></script>
     <script src="__start__.js"></script>
     <script src="__loading__.js"></script>
+
+    <!-- Top Left Status Badge -->
+    <div class="satquery-nav-badge">
+        <span class="satquery-pulse"></span>
+        <span>SATQUERY AI // 3D ORBITAL SIMULATION</span>
+    </div>
+
+    <!-- Floating Action Button to Dashboard -->
+    <div class="satquery-floating-bar">
+        <a id="btn-goto-dashboard" class="satquery-launch-btn" href="http://127.0.0.1:8000/">
+            <span style="font-size:16px;">🛰️</span>
+            <span>ENTER SATQUERY DASHBOARD ➔</span>
+        </a>
+        <div class="satquery-secondary-links">
+            <a class="satquery-sub-link" href="http://127.0.0.1:8000/">📊 Live Pipeline Monitor (:8000)</a>
+            <a class="satquery-sub-link" href="http://localhost:3001/">🌐 Intelligence HUD (:3001)</a>
+        </div>
+    </div>
+
+    <script>
+    (function() {
+        var host = window.location.hostname || '127.0.0.1';
+        var mainBtn = document.getElementById('btn-goto-dashboard');
+        if (mainBtn) {
+            mainBtn.href = window.location.protocol + '//' + host + ':8000/';
+        }
+    })();
+    </script>
 </body>
 </html>
